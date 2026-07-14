@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fugaz+One&display=swap');
+@import "tailwindcss";
+
+:root {
+  --cobalt: #175CD3;
+  --orange: #F36C35;
+  --magenta: #D62976;
+  --green: #148A68;
+  --sun: #F4C430;
+  --violet: #6C4BD3;
+  --ink: #12233f;
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: #fff; overflow-x: hidden; }
+button, input, textarea { font: inherit; }
+.display { font-family: 'Fugaz One', sans-serif; font-weight: 400; letter-spacing: -0.035em; }
+.section-shell { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; }
+.text-balance { text-wrap: balance; }
+.paint-shadow { box-shadow: 10px 12px 0 rgba(18,35,63,.09); }
+.nav-shadow { box-shadow: 0 1px 0 rgba(18,35,63,.08), 0 8px 28px rgba(18,35,63,.06); }
+.noise::after { content: ''; position: absolute; inset: 0; opacity: .035; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E"); }
+.field { width: 100%; border: 1px solid #cbd5e1; border-radius: 1rem; background: #fff; padding: .85rem 1rem; outline: none; transition: border-color .2s, box-shadow .2s; }
+.field:focus { border-color: var(--cobalt); box-shadow: 0 0 0 4px rgba(23,92,211,.12); }
+.splash { position:absolute; width:70px; height:70px; pointer-events:none; z-index:4; opacity:0; transform:scale(.1) rotate(-12deg); }
+.splash::before { content:''; position:absolute; inset:10px; background:var(--splash, var(--sun)); border-radius: 48% 52% 43% 57% / 53% 39% 61% 47%; }
+.splash::after { content:''; position:absolute; width:11px; height:11px; border-radius:50%; background:var(--splash, var(--sun)); top:1px; right:5px; box-shadow: -49px 8px 0 -2px var(--splash, var(--sun)), 7px 45px 0 -3px var(--splash, var(--sun)), -42px 53px 0 -3px var(--splash, var(--sun)); }
+::selection { background: var(--sun); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
